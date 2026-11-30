@@ -28,7 +28,7 @@ const registerUser = async (req, res) => {
     username,
     email,
     password: hashed,
-    role: "user",
+    role
   });
 
   // generate tokens and store refreshtoken in user database
