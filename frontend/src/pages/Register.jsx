@@ -13,7 +13,6 @@ const Register = () => {
     username: "",
     email: "",
     password: "",
-    role: "user",
   });
 
   const [loading, setLoading] = useState(false);
@@ -171,41 +170,7 @@ const Register = () => {
           </div>
 
           {/* Role */}
-          <div>
-            <label className="block mb-3 text-sm text-zinc-300">
-              Select Role
-            </label>
-
-            <div className="flex items-center gap-6">
-              {/* User */}
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="radio"
-                  name="role"
-                  value="user"
-                  checked={formData.role === "user"}
-                  onChange={handleChange}
-                  className="accent-red-500"
-                />
-
-                <span className="text-zinc-300">User</span>
-              </label>
-
-              {/* Admin */}
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="radio"
-                  name="role"
-                  value="admin"
-                  checked={formData.role === "admin"}
-                  onChange={handleChange}
-                  className="accent-red-500"
-                />
-
-                <span className="text-zinc-300">Admin</span>
-              </label>
-            </div>
-          </div>
+          
 
           {/* Button */}
           <button

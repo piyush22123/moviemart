@@ -10,7 +10,7 @@ const {
 } = require("../utilities/tokenGenerator");
 
 const registerUser = async (req, res) => {
-  const { username, email, password, role } = req.body;
+  const { username, email, password, role = "user" } = req.body;
 
   const isUserExist = await userModel.findOne({
     $or: [{ username: username }, { email: email }],
@@ -28,7 +28,7 @@ const registerUser = async (req, res) => {
     username,
     email,
     password: hashed,
-    role
+    role: "user",
   });
 
   // generate tokens and store refreshtoken in user database
