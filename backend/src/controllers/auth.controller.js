@@ -10,7 +10,7 @@ const {
 } = require("../utilities/tokenGenerator");
 
 const registerUser = async (req, res) => {
-  const { username, email, password, role = "user" } = req.body;
+  const { username, email, password, role } = req.body;
 
   const isUserExist = await userModel.findOne({
     $or: [{ username: username }, { email: email }],
